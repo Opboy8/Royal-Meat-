@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="style.css"></head>
+<body>
+    <nav><a href="index.html">← Home</a><b>Shop</b><a href="checkout.html">🛒 <span class="cart-count">0</span></a></nav>
+    <div class="container">
+        <div class="card">
+            <div class="product-item">
+                <div><b>Mutton Mix</b><br><small>₹700/kg</small></div>
+                <input type="number" id="p1" value="1" min="1" style="width:60px">
+                <button onclick="addToCart('Mutton Mix', 700, 'p1')" style="padding:5px">Add</button>
+            </div>
+            <div class="product-item">
+                <div><b>Mutton Leg</b><br><small>₹800/kg</small></div>
+                <input type="number" id="p2" value="1" min="1" style="width:60px">
+                <button onclick="addToCart('Mutton Leg', 800, 'p2')" style="padding:5px">Add</button>
+            </div>
+        </div>
+    </div>
+    <script src="cart.js"></script>
+</body>
+</html>

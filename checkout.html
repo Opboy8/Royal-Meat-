@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="style.css"></head>
+<body>
+    <nav><a href="products.html">← Shop</a><b>Checkout</b></nav>
+    <div class="container">
+        <div class="card" id="summary"></div>
+        <div class="card">
+            <form onsubmit="localStorage.setItem('royal_orders', JSON.stringify(cart)); alert('Order Placed!'); localStorage.removeItem('royal_cart'); return true;">
+                <input placeholder="Name" required>
+                <input placeholder="Phone" required>
+                <textarea placeholder="Address" required></textarea>
+                <button type="submit" class="btn">Place Order</button>
+            </form>
+        </div>
+    </div>
+    <script src="cart.js"></script>
+    <script>
+        const sum = document.getElementById('summary');
+        let total = 0;
+        cart.forEach(i => { total += (i.price * i.qty); sum.innerHTML += `<p>${i.name} ${i.qty}kg - ₹${i.price*i.qty}</p>`; });
+        sum.innerHTML += `<h3>Total: ₹${total}</h3>`;
+    </script>
+</body>
+</html>
