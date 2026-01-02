@@ -1,40 +1,41 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <nav>
-        <h1>Royal Meat</h1>
-        <a href="checkout.html" class="cart-icon">🛒<span class="badge cart-count">0</span></a>
-    </nav>
+    <header class="topbar">
+        <a href="index.html" class="logo">ROYAL MEAT</a>
+        <div class="top-actions"><a href="checkout.html" class="cart-btn">🛒<span class="cart-count">0</span></a></div>
+    </header>
 
-    <div class="container">
-        <h2 style="font-size: 18px; margin-bottom: 15px;">Mutton Selection</h2>
-        <div class="grid" id="product-list">
-            <div class="product-card">
-                <img src="mutton-mix.jpg" alt="Mutton Mix">
-                <div class="product-info">
-                    <div class="product-name">Premium Mutton Mix (Curry Cut)</div>
-                    <div class="product-price">₹700/kg</div>
-                    <input type="number" id="qty1" value="1" min="1" style="width: 50px; margin-top:5px;"> kg
-                </div>
-                <button class="add-btn" onclick="addToCart('Mutton Mix', 700, 'qty1')">ADD TO CART</button>
-            </div>
+    <div class="main-layout">
+        <aside class="sidebar">
+            <a href="index.html">🏠 Home</a>
+            <a href="products.html" class="active">🥩 Products</a>
+            <a href="checkout.html">🛍️ Checkout</a>
+        </aside>
 
-            <div class="product-card">
-                <img src="mutton-raan.jpg" alt="Mutton Raan">
-                <div class="product-info">
-                    <div class="product-name">Mutton Leg (Whole Raan)</div>
-                    <div class="product-price">₹850/kg</div>
-                    <input type="number" id="qty2" value="1" min="1" style="width: 50px; margin-top:5px;"> kg
+        <main class="content">
+            <h2 style="margin-bottom: 30px;">Fresh Wholesale Catalog</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="mutton.jpg" alt="Mutton">
+                    <div class="product-body">
+                        <h3>Premium Mutton Mix</h3>
+                        <p style="font-size: 13px; color: var(--gray);">Includes complimentary Liver & Kidneys</p>
+                        <div class="product-price">₹700 / kg</div>
+                        <div style="margin-bottom: 15px;">
+                            <label>Quantity (kg):</label>
+                            <input type="number" id="qty-1" value="1" min="1" style="width: 60px; padding: 5px;">
+                        </div>
+                        <button class="btn" style="width: 100%;" onclick="addToCart(1)">Add to Cart</button>
+                    </div>
                 </div>
-                <button class="add-btn" onclick="addToCart('Mutton Leg', 850, 'qty2')">ADD TO CART</button>
             </div>
-            </div>
+        </main>
     </div>
-
-    <script src="cart.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

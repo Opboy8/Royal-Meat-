@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid var(--border); padding: 12px; text-align: left; font-size: 14px; }
+        th { background: var(--bg); }
+    </style>
+</head>
+<body>
+    <div class="container" id="auth" style="max-width: 400px; margin: 100px auto;">
+        <div class="card">
+            <h3>Admin Login</h3>
+            <input type="password" id="pass" placeholder="Password" style="width:100%; padding:10px; margin:10px 0;">
+            <button class="btn" style="width:100%" onclick="login()">Login</button>
+        </div>
+    </div>
+
+    <div id="dashboard" style="display:none; padding: 40px;">
+        <div class="card">
+            <div style="display:flex; justify-content:space-between;">
+                <h2>Order Dashboard</h2>
+                <button class="btn" style="background:red;" onclick="localStorage.removeItem('royal_orders'); location.reload();">Clear All Orders</button>
+            </div>
+            <table id="orderTable">
+                <thead>
+                    <tr><th>Time</th><th>Customer</th><th>Phone</th><th>Address</th><th>Details</th><th>Total</th></tr>
+                </thead>
+                <tbody id="orderBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            if(document.getElementById('pass').value === 'royal123') {
+                document.getElementById('auth').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                loadOrders();
+            } else { alert("Wrong Password"); }
+        }
+
+        function loadOrders() {
+            const orders = JSON.parse(localStorage.getItem('royal_orders')) || [];
+            const body = document.getElementById('orderBody');
+            orders.reverse().forEach(o => {
+                const items = o.items.map(i => `${i.name} (${i.qty}kg)`).join(', ');
+                body.innerHTML += `<tr>
+                    <td>${o.time}</td>
+                    <td>${o.name}</td>
+                    <td>${o.phone}</td>
+                    <td>${o.address}</td>
+                    <td>${items}</td>
+                    <td>${o.total}</td>
+                </tr>`;
+            });
+        }
+    </script>
+</body>
+</html>
